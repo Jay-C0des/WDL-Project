@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MOVIEBXD - search movies, rate them, write reviews and keep your Already Watched list.">
+  <title>MOVIEBXD - Movie Rating Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">MOVIE<span>BXD</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#search">Search</a></li>
+        <li><a href="#watched">Already Watched</a></li>
+        <li><a href="#watchlist">Watchlist</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME ================= -->
+    <section id="home" class="hero">
+      <h1>Track films. Rate them. Remember them.</h1>
+      <p>A simple movie diary: search any movie, mark it as watched, give it stars and write a short review. No login needed.</p>
+      <a href="#search" class="btn">Start Searching</a>
+    </section>
+
+    <!-- ================= SEARCH ================= -->
+    <section id="search">
+      <h2>Search Movies</h2>
+      <form id="searchForm">
+        <input type="text" id="movieName" placeholder="Search a movie (e.g., Avengers)" aria-label="Movie name">
+        <button type="submit" class="btn">Search</button>
+      </form>
+      <p id="searchMessage" class="message" aria-live="polite"></p>
+      <div id="results" class="movie-grid"></div>
+    </section>
+
+    <!-- ================= ALREADY WATCHED ================= -->
+    <section id="watched">
+      <h2>Already Watched</h2>
+
+      <div class="summary">
+        <p id="watchedSummary">Total watched: 0 | Average rating: 0</p>
+        <label for="sortWatched">Sort by:</label>
+        <select id="sortWatched">
+          <option value="recent">Recently added</option>
+          <option value="high">Rating: high to low</option>
+          <option value="low">Rating: low to high</option>
+          <option value="title">Title (A-Z)</option>
+        </select>
+      </div>
+
+      <div id="watchedList" class="movie-grid"></div>
+      <p id="watchedEmpty" class="message">No movies yet. Search a movie and mark it as watched.</p>
+    </section>
+
+    <!-- ================= WATCHLIST ================= -->
+    <section id="watchlist">
+      <h2>Want to Watch</h2>
+      <div id="watchlistList" class="movie-grid"></div>
+      <p id="watchlistEmpty" class="message">Your watchlist is empty.</p>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <h2>About</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Search</h3>
+          <p>Find any movie using live data and posters from the TMDB API.</p>
+        </article>
+        <article class="card">
+          <h3>Rate &amp; Review</h3>
+          <p>Give each movie 0.5 to 5 stars and write a short review.</p>
+        </article>
+        <article class="card">
+          <h3>Saved Locally</h3>
+          <p>Your lists stay in your browser, even after you refresh the page.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RATING POP-UP (hidden until "Mark as Watched" is clicked) ================= -->
+  <div id="ratingModal" class="modal" hidden>
+    <form id="ratingForm" class="modal-box">
+      <h3 id="modalTitle">Rate this movie</h3>
+
+      <label for="ratingSelect">Your rating</label>
+      <select id="ratingSelect">
+        <option value="0">Select stars</option>
+        <option value="0.5">0.5</option>
+        <option value="1">1</option>
+        <option value="1.5">1.5</option>
+        <option value="2">2</option>
+        <option value="2.5">2.5</option>
+        <option value="3">3</option>
+        <option value="3.5">3.5</option>
+        <option value="4">4</option>
+        <option value="4.5">4.5</option>
+        <option value="5">5</option>
+      </select>
+
+      <label for="reviewText">Short review (optional)</label>
+      <textarea id="reviewText" rows="4" maxlength="300" placeholder="What did you think?"></textarea>
+
+      <p id="errorBox" class="error" aria-live="polite"></p>
+
+      <div class="modal-buttons">
+        <button type="submit" class="btn">Save</button>
+        <button type="button" id="cancelBtn" class="btn btn-grey">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>Mini Project - Web Development Laboratory (BCE31VS01) | PCCoE, Pune</p>
+    <p class="small">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
