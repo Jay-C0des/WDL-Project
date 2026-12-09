@@ -1,11 +1,15 @@
+
 FROM eclipse-temurin:17-jdk
 
 WORKDIR /app
 
 COPY . .
 
-RUN javac --add-modules jdk.httpserver Server.java
+# Compile the Java backend
+RUN javac --add-modules jdk.httpserver -d /app Server.java
 
+# Render's application port
 EXPOSE 10000
 
-CMD ["java", "--add-modules", "jdk.httpserver", "Server"]
+# Start the Java server
+CMD ["java", "--add-modules", "jdk.httpserver", "-cp", "/app", "Server"]
