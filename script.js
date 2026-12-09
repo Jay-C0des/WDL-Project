@@ -1,6 +1,5 @@
 // ================= SETTINGS =================
 // Get a free key from https://www.themoviedb.org/settings/api and paste it below
-const API_KEY = API_KEY;
 const IMG_URL = "https://image.tmdb.org/t/p/w342";
 const NO_POSTER =
   "data:image/svg+xml;utf8," +
@@ -67,14 +66,21 @@ async function searchMovies(name) {
   resultsBox.innerHTML = "";
 
   try {
-    const url = "https://api.themoviedb.org/3/search/movie?api_key=" + API_KEY +
-                "&query=" + encodeURIComponent(name);
+    const url = "/api/search?query=" + encodeURIComponent(name);
+
     const res = await fetch(url);
-    if (!res.ok) throw new Error("Request failed");
+
+    if (!res.ok) {
+      throw new Error("Server returned status " + res.status);
+    }
+
     const data = await res.json();
     showMovies(data.results);
+
   } catch (err) {
-    searchMessage.textContent = "Could not load movies. Check your API key and internet connection.";
+    console.error("Movie search error:", err);
+    searchMessage.textContent =
+      "Could not load movies. Please try again later.";
   }
 }
 
