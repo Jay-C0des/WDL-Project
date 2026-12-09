@@ -1,6 +1,6 @@
 // ================= SETTINGS =================
 // Get a free key from https://www.themoviedb.org/settings/api and paste it below
-const API_KEY = "a78825e85edb15c3ae8908b46ca42afd";
+const API_KEY = API_KEY;
 const IMG_URL = "https://image.tmdb.org/t/p/w342";
 const NO_POSTER =
   "data:image/svg+xml;utf8," +
